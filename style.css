@@ -21,6 +21,11 @@ input {
   font-family: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 3px;
+}
+
 main {
   padding: 10px;
 }
@@ -247,6 +252,11 @@ nav a:hover {
 }
 
 /* Task Manager */
+#newTaskLabel{
+  font-size: 15px;
+  color: #1E293B;
+  margin-bottom: 14px;
+}
 #tasks h2 + p {
   margin-bottom: 12px;
 }
