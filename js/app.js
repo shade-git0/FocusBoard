@@ -1,10 +1,19 @@
-import { saveUserName, loadUserName, loadTasks, loadTaskCounter } from "./storage.js";
+import { saveUserName, loadUserName, loadTasks, loadTaskCounter, saveTaskCounter, saveTasks } from "./storage.js";
 import { addTaskFunc, isTaskValid, deletingTask, editingTask, checkingTask } from "./tasks.js";
 import { askText, showAlert } from "./dialog.js";
 
 /* GREET */
-let userName = loadUserName("userName") || "Your Name";
-
+let userName 
+try{
+userName = loadUserName("userName");
+if (typeof userName === "string" && userName.trim() !== "") {
+  userName = userName.trim();
+} else {
+  userName = "Your Name";
+}
+} catch (error) {
+  userName = "Your Name"
+}
 const currentDates = new Date();
 const currentHour = currentDates.getHours();
 const currentDate = currentDates.getDate();
@@ -143,6 +152,16 @@ let tasks = isValidTasks
       { id: "task3", text: "Practice JavaScript", completed: false }
     ];
 
+const seenIds = new Set();
+
+tasks.forEach((task) => {
+  while (seenIds.has(task.id)) {
+    task.id += "-copy";
+  }
+  seenIds.add(task.id);
+});
+saveTasks("tasks", tasks);
+
 /* TASK COUNTER */
 let savedCounter;
 try {
@@ -165,6 +184,8 @@ let taskCounter =
   Number.isSafeInteger(savedCounter) && savedCounter > maxTaskId
     ? savedCounter
     : maxTaskId + 1;
+saveTaskCounter("taskCounter", taskCounter);
+
 
 /* VALIDATION AND DUPLICATE CHECK */
 function valueDuplicateCheck(isiInput, currentTaskId = null) {
